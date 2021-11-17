@@ -26,7 +26,15 @@
 
 **VALIDATION_TEST**
 
-  > WIP: Making use if NIST vectors with known outputs to verify that TC_APPLY_SECURITY generates the output that is expected via known output tests through the NIST standard
+  > WIP: Making use if NIST vectors with known outputs to verify that TC_APPLY_SECURITY generates the output that is expected via known output tests through the NIST standard, and referenced from the following page and document: [https://csrc.nist.rip/groups/ST/toolkit/BCM/documents/proposedmodes/gcm/gcm-spec.pdf](https://csrc.nist.rip/groups/ST/toolkit/BCM/documents/proposedmodes/gcm/gcm-spec.pdf)
+
+  > _**Test Vector 1:**_
+  > Section B AES Test Vectors (Test Case 13):
+  > Standard 256-bit Key, and empty plain-text data, with zeroed IV
+
+  > _**Test Vector 2:**_
+  > Section B AES Test Vectors (Test Case 14):
+  > Standard 256-bit Key, Zeroed Plain Text, and Zeroed IV
 
 **NULL_BUFFER**
   > Verifies the proper OS_ERROR response when an invalid or NULL buffer is passed to the TC_APPLY_SECURITY.  This should be verified and checked by external users to be sure this already does not happen, but it tested here to be sure it is handled in this location as well.
