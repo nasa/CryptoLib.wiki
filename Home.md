@@ -1,1 +1,1 @@
-Welcome to the CryptoLib wiki!
+Welcome to the CryptoLib User's Manual
