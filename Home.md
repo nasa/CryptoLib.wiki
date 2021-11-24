@@ -6,6 +6,8 @@ Welcome to the CryptoLib User's Manual and Developer's Guide. This documentation
 
 * [Environment and Building](https://github.com/nasa/CryptoLib/wiki/CryptoLib:-Environment-&-Building)
 
+* [Releases](https://github.com/nasa/CryptoLib/wiki/CryptoLib:-Releases)
+
 * [Testing and Validation](https://github.com/nasa/CryptoLib/wiki/CryptoLib:-Testing-and-Validation)
 
 * [Usage](https://github.com/nasa/CryptoLib/wiki/CryptoLib:-Testing-and-Validation)
