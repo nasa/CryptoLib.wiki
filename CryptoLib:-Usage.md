@@ -1,8 +1,8 @@
 
-# Crypto Apply/Process Functions
+# Apply/Process Functions
 > Usage & Function Info Here
 > Usage & Function Info Here
 
-# Crypto Properties Functionality
+# Properties Functionality
 > Usage & Function Info Here
 > Usage & Function Info Here
