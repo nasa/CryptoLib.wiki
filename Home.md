@@ -1,7 +1,7 @@
 Welcome to the CryptoLib User's Manual. This manual is designed to provide information on how to build, test, and utilize the CryptoLib library. The Manual is divided into the following main sections:
 
-[Environment and Building](https://github.com/nasa/CryptoLib/wiki/CryptoLib:-Environment-&-Building)
+* [Environment and Building](https://github.com/nasa/CryptoLib/wiki/CryptoLib:-Environment-&-Building)
 
-[Testing and Validation](https://github.com/nasa/CryptoLib/wiki/CryptoLib:-Testing-and-Validation)
+* [Testing and Validation](https://github.com/nasa/CryptoLib/wiki/CryptoLib:-Testing-and-Validation)
 
-[Usage](https://github.com/nasa/CryptoLib/wiki/CryptoLib:-Testing-and-Validation)
+* [Usage](https://github.com/nasa/CryptoLib/wiki/CryptoLib:-Testing-and-Validation)
