@@ -32,7 +32,7 @@ CryptoLib V&V falls into three categories:
 
 ![image](https://user-images.githubusercontent.com/91291114/144878934-bd214fc7-5964-482b-adc9-c4837d890e80.png)
 
-# Testing STrategy
+# Testing Strategy
 
 The Testing Strategy for each category is described below. Each category will utilize a combination of test strategies that can include: 1) Unit and Regression Testing, 2) Automated Continuous Integration Testing,  3) Validation Testing, and 4) Static Code Analysis using [Klocwork](https://www.perforce.com/products/klocwork).
 
