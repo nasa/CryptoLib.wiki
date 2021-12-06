@@ -5,6 +5,9 @@
 | Test Plan and Procedures 11/19/2021 | R. Brown, D. Cody Cutright, S. Zemerick | 11/19/2021 | Justin Morris, John Lucas | Initial |
 | 1.0 | R. Brown, D. Cody Cutright, S. Zemerick | 12/02/2021 | Justin Morris, John Lucas | Scheduled Release |
 
+***
+
+
 # Reference Documentation
 
 | # | Document | Title | Description |
@@ -13,13 +16,19 @@
 | 2 | 2021-11-05 CryptoLib Engineering Release Draft Docs Final.pdf | CryptoLib: 1st Engineering Release and API Draft Documentation 11/05/2021 | Engineering Release, API Documentation, and Task Plan Management Document |
 
 
+***
+
 # Introduction
 
 This Test Plan and Procedures document describes the CryptoLib V&V testing that will be performed by the NASA IV&V Independent Test Capability (ITC) Team.  The ITC Team is collaborating with the JPL AMMOS team to provide a telecommand (TC) CCSDS SDLS encryption C library.  This plan describes in detail the testing scope, testing methods, frameworks, and how the results will be managed and maintained.  This plan is meant to serve as a “living” document and will be updated as the Test Plan changes and matures.
 
+***
+
 ## CryptoLib Introduction
 
 The CryptoLib library is a C library with public API functions that are meant to be called from a library user. For example, for TC encryption, the user provides an unencrypted transfer frame (TF) to the Crypto_TC_ApplySecurity() function and the function returns an encrypted TF for uplinking to the spacecraft.  
+
+***
 
 # Scope
 
@@ -32,9 +41,13 @@ CryptoLib V&V falls into three categories:
 
 ![image](https://user-images.githubusercontent.com/91291114/144878934-bd214fc7-5964-482b-adc9-c4837d890e80.png)
 
+***
+
 # Testing Strategy
 
 The Testing Strategy for each category is described below. Each category will utilize a combination of test strategies that can include: 1) Unit and Regression Testing, 2) Automated Continuous Integration Testing,  3) Validation Testing, and 4) Static Code Analysis using [Klocwork](https://www.perforce.com/products/klocwork).
+
+***
 
 ## API Functionality
 
@@ -42,8 +55,9 @@ The API functionality will primarily be tested through Unit Tests.  Unit Tests a
 
 Each of the unit tests are named in such a manner that what is being tested is mostly distinguishable by their naming convention.  Tests can easily be listed by calling the specific unit testing application with the –lists-tests flag.  These tests will be listed in set.name fashion.  As can be seen above the current tests are being utilized to test nominal paths, and the functionality of TC_ApplySecurity when functions like CryptoInit are not called, or bad information is passed.  They are also being utilized to test that encryption is being applied properly, and that libgcrypt is being utilized in a correct manner.  Current unit tests are described in the following section. 
 
-### Unit Tests
 ***
+
+### Unit Tests
 
 **HAPPY_PATH**
 
@@ -65,14 +79,16 @@ Each of the unit tests are named in such a manner that what is being tested is m
   > Verifies the proper OS_ERROR response when an invalid or NULL buffer is passed to the TC_APPLY_SECURITY.  This should be verified and checked by external users to be sure this already does not happen, but it tested here to be sure it is handled in this location as well.
 
 
+***
+
 ## Encryption / Decryption / Validation Functionality
 Standard AES-256 test vectors are being generated with predefined shared keys and known inputs to ensure that the functions Crypto_TC_ApplySecurity() and Crypto_TC_ProcessSecurity() correctly utilize the libgcrypt library.  Known and existing plaintext/ciphertext test vectors will be utilized as inputs and outputs, and a comparison will be performed to verify that the Crypto_TC_ApplySecurity() function is encrypting as expectedn and that Crypto_TC_ProcessSecurity is decryping as expected.  Please note that these tests are not designed to test the libgcrypt library, but instead, test ITC’s usage and configuration of the library.  
 
 The section below lists the NIST test cases as found at [https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/CAVP-TESTING-BLOCK-CIPHER-MODES](https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/CAVP-TESTING-BLOCK-CIPHER-MODES).  The general idea will be to make use of these vectors within a testing framework that utilizes the Crypto_TC_ApplySecurity and Crypto_TC_ProcessSecurity functions.  The vector plain text will have an appended header and FECF trailer.  The test frame vector will then be digested by these functions and the payload output compared to the cipher text.  
 
-### Validation Tests
-
 ***
+
+### Validation Tests
 
 **VALIDATION_TEST, AUTH_ENCRYPTION_TEST** 
 
@@ -219,9 +235,13 @@ _**Test Vector 4:**_
   > NIST_ENC_VALIDATION.AES_GCM_256_IV_96_PT_128_TEST_4, NIST_DEC_VALIDATION.AES_GCM_256_IV_96_PT_128_TEST_4
 
 
+***
+
 ## CCSDS SDLS Standard
 
 CryptoLib, and its functions all assume valid frames are passed into the system.  It is up to the user or calling program calling the API to verify and validate these frames as they are passed into the library.
+
+***
 
 # Testing Results
 
