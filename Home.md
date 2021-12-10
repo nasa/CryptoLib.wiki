@@ -22,3 +22,5 @@ CryptoLib provides a software-only solution using the CCSDS Space Data Link Secu
 * [SDLS](https://public.ccsds.org/Pubs/355x0b1.pdf)
 
 * [SDLS-EP](https://public.ccsds.org/Pubs/355x1b1.pdf)
+
+* [CCSDS Cryptographic Algorithms](https://public.ccsds.org/Pubs/352x0b2.pdf)
