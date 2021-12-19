@@ -1,6 +1,6 @@
 # Environment
 
-CryptoLib is currently being developed on Ubuntu 20.04 and CentOS 7.X 64bit. Dependencies include the essential development tools, such as:
+CryptoLib is currently being developed on Ubuntu 20.04 and CentOS 8.5 64bit. Dependencies include the essential development tools, such as:
 * cmake
 * libgcrypt
 
