@@ -29,6 +29,7 @@ Code Coverage
 > * cmake -DMYSQL=1 -DENCTEST=1 -DDEBUG=1 ../
 > * make
 > * make gcov
+
 This will produce local coverage reports in /build/coverage, with the HTML results within /build/coverage/results/index.html
 
 Cleanup:
