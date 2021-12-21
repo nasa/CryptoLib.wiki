@@ -28,7 +28,7 @@ This can also be combined with ENCTEST=1 and -DDEBUG=1
 Code Coverage
 > * cmake -DMYSQL=1 -DENCTEST=1 -DDEBUG=1 ../
 > * make
-> * made gcov
+> * make gcov
 
 Cleanup:
 > * make clean  -- Cleans Build
