@@ -39,8 +39,6 @@ CryptoLib V&V falls into three categories:
 2.  **Encryption / Decryption** Functionality – Ensures proper usage of the libgcrypt library.
 3.  **CCSDS SDLS Standard for TC** – Ensures proper adherence and creation of valid TC frames
 
-![image](https://user-images.githubusercontent.com/91291114/144878934-bd214fc7-5964-482b-adc9-c4837d890e80.png)
-
 ***
 
 # Testing Strategy
