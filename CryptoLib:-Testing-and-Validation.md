@@ -4,6 +4,7 @@
 | --------- | ------ | ------------- | ------------- | --------------- |
 | Test Plan and Procedures 11/19/2021 | R. Brown, D. Cody Cutright, S. Zemerick | 11/19/2021 | Justin Morris, John Lucas | Initial |
 | 1.0 | R. Brown, D. Cody Cutright, S. Zemerick | 12/02/2021 | Justin Morris, John Lucas | Scheduled Release |
+| 1.0.2 | R. Brown, D. Cody Cutright, S. Zemerick | 01/31/2022 | Justin Morris, John Lucas | Scheduled Release |
 
 ***
 
@@ -22,6 +23,8 @@
 
 This Test Plan and Procedures document describes the CryptoLib V&V testing that will be performed by the NASA IV&V Independent Test Capability (ITC) Team.  The ITC Team is collaborating with the JPL AMMOS team to provide a telecommand (TC) CCSDS SDLS encryption C library.  This plan describes in detail the testing scope, testing methods, frameworks, and how the results will be managed and maintained.  This plan is meant to serve as a “living” document and will be updated as the Test Plan changes and matures.
 
+This wiki document maintains and tracks the methods necessary to adequately test CryptoLib.  The sections herein will be used to define an approach that will be used to fully test CryptoLib's functionality in different scenarios.  These scenarios include but are not limited to, unit testing, validation testing, and system testing.  
+
 ***
 
 ## CryptoLib Introduction
@@ -30,20 +33,9 @@ The CryptoLib library is a C library with public API functions that are meant to
 
 ***
 
-# Scope
-
-Figure 1, below, shows the JPL-developed functional diagram (11/03/2021) for the CryptoLib and SDLS integration.  The ITC Team is focused on implementing and testing the blue boxes, which represent the CryptoLib C library.  The blue boxes represent the specific functionality that is being implemented by the ITC Team, which includes the CryptoWrapper and the C code that interfaces with libgcrypt.  A set of agreed-upon functions serve as an Application Program Interface (API) for utilizing the CryptoLib.  Test activities are focusing on the blue boxes and the API.
-
-CryptoLib V&V falls into three categories: 
-1.  **API Functionality** – Ensures that the API is robust and operates as intended.
-2.  **Encryption / Decryption** Functionality – Ensures proper usage of the libgcrypt library.
-3.  **CCSDS SDLS Standard for TC** – Ensures proper adherence and creation of valid TC frames
-
-***
-
 # Testing Strategy
 
-The Testing Strategy for each category is described below. Each category will utilize a combination of test strategies that can include: 1) Unit and Regression Testing, 2) Automated Continuous Integration Testing,  3) Validation Testing, and 4) Static Code Analysis using [Klocwork](https://www.perforce.com/products/klocwork).
+The Testing Strategy for each category is described below. Each category will utilize a combination of test strategies that can include: 1) Compatibility Testing, 2) Unit Testing, 3) Validation Testing, 4) System Testing, 5) Regression Testing, and 6) Static Code Analysis using [Klocwork](https://www.perforce.com/products/klocwork). 
 
 ***
 
@@ -55,27 +47,135 @@ Each of the unit tests are named in such a manner that what is being tested is m
 
 ***
 
+### Compatibility Testing
+
+The codebase must be capable of building within the Ubuntu v 20.04, and CentOS/RedHat v 8.5 Operating Systems.
+
+The testing of CryptoLib within the Ubuntu operating system has all been automated through the use of GitHub’s Continuous Integration and Continuous Deployment (CI/CI) capabilities.  When code is pushed to main branches, or pull requests are created, several containers are created that test various builds with differing flags used to enable different features within the software – some of which include debug builds, MySQL capabilities, and the ability to swap between LibGCrypt and KMC capabilities.  Each of these automated containers verify the different types of builds and combination of builds, and in addition to this, verify that unit tests and validation tests properly execute and pass.  In addition to this, code coverage is also automatically performed to guarantee that all functionality has been properly tested within the codebase.
+CentOS, however, cannot be automated in this manner, so these tests will need to be run manually by a developer.  There is a possibility of adding a container that is CentOS based to the automated build capabilities, but this has not yet been feasible, and the manual effort of testing the CentOS/RedHat environments has been minimal and sufficed to date.
+
+Pass or fail criteria is based on the ability of the codebase to be built within the respective operating systems (cmake / make), as well as the ability to run unit and validation tests (make test).  The inability to do so will result in a failure of these scenarios.
+
+Testing begins upon the trigger of new code to a main branch of the CryptoLib repository, or upon a new pull request.  Additionally, a new tag or release of the codebase will trigger Test Entry automatically for Ubuntu through the GitHub automated CI/CD, and manual efforts for the CentOS environment.
+
+Testing is not performed in an automated fashion within feature or bug branches within the project repository.  This testing is done manually by developers prior to merging branches, or creating pull requests.  Automated testing resumes during and after a branch’s merge.
+
+***
+
 ### Unit Tests
 
-**HAPPY_PATH**
+| Item to Test | Test Description  | 
+| ------------ | ----------------- | 
+| Function return values | The return value of every function should be tested for validity.  Each piece of source code .c file will need to have a respective ut_xxx.c file to be used with testing.  For example, crypto_tc.c would have a unit test of the naming convention ut_crypto_tc.c | 
+| Logic pathways | All logical pathways of every function should be tested, as well as the return values of the functions given known and expected values | 
+| Null and Invalid data | All functions should be tested for error handling and the capability to properly handle NULL values | 
 
-  > This is the nominal test case.  Optimal inputs are given, and CRYPTO_LIB_SUCCESS is expected from the final output of the TC_APPLY_SECURITY function
+#### Current Tests
 
-**NO_CRYPTO_INIT** 
+**CRYPTO_C, CALC_CRC16**
+  > Test to verify and validate CRC16
 
+**CRYPTO_C, BAD_CC_FLAG**
+  > Test and validate bad CC flag
+
+**CRYPTO_C, PDU_SWITCH**
+  > PDU Switch testing
+
+**CRYPTO_C, EXT_PROC_PDU**
+  > Crypto Extended Procedures PDU Testing
+
+**CRYPTO_AOS, APPLY SECURITY**
+  > Testing Crypto Init with invalid SADB
+
+**CRYPTO_AOS, PROCESS_SECURITY**
+  > Testing Crypto AOS Process Security function
+
+**CRYPTO_CONFIG, CRYPTO_INIT_WITH_INCOMPLETE_CONFIG**
+  > Crypto Init with incomplete configuration
+
+**CRYPTO_CONFIG, CRYPTO_INIT_NO_MANAGED_PARAM_CONFIG**
+  > Crypto Init with no managed parameters configuration
+
+**CRYPTO_CONFIG, CRYPTO_INIT_MARIADB_NULL**
+  > Crypto Init with NULL Maria DB
+
+**CRYPTO_CONFIG, CRYPTO_INIT_KMCCRYPTO_NULL**
+  > Crypto Init with NULL KMC Crypto Configuration
+
+**CRYPTO_CONFIG, CRYPTO_INIT_INVALID_INTERFACE**
+  > Crypto Init with Invalid Interface
+
+**CRYPTO_CONFIG, CRYPTO_INIT_INVALID_SADB**
+  > Crypto Init with invalid SADB
+
+**CRYPTO_CONFIG, CRYPTO_CONFIG_MDB**
+  > Crypto Init with incomplete configuration
+
+**CRYPTO_CONFIG, CRYPTO_CONFIG_KMC**
+  > Crypto KMC Configuration
+
+**CRYPTO_MC, STATUS**
+  > Crypto MC Status Test
+
+**CRYPTO_MC, DUMP**
+  > Crypto MC, Dump Test
+
+**CRYPTO_MC, SELFTEST**
+  > Crypto MC SelfTest Test
+
+**CRYPTO_MC, READARSN**
+  > Crypto MC, ReadARSN Test
+
+**CRYPTO_MC, PROCESS**
+  > Crypto MC Process Security Test
+
+**CRYPTO_MC, TMLENGTH**
+  > Crypto MC Get TM Length Test
+
+**KMC_CRYPTO, HAPPY_PATH_APPLY_SEC_ENC_AND_AUTH**
+  > Nominal Encryption with KMC Crypto Service and JPL Unit Test MariaDB
+
+**KMC_CRYPTO, HAPPY_PATH_APPLY_SEC_AUTH_ONLY**
+  > Nominal Encryption with KMC Crypto Service and JPL Unit Test MariaDB
+
+**KMC_CRYPTO, HAPPY_PATH_PROCESS_SEC_ENC_AND_AUTH**
+  > Nominal Encryption with KMC Crypto Service and JPL Unit Test MariaDB
+
+**KMC_CRYPTO, HAPPY_PATH_PROCESS_SEC_AUTH_ONLY**
+  > Nominal Encryption with KMC Crypto Service and JPL Unit Test MariaDB
+
+**KMC_CRYPTO, HAPPY_PATH_APPLY_SEC_CMAC_AUTH_ONLY**
+  > Nominal Encryption with KMC Crypto Service and JPL Unit Test MariaDB
+
+**KMC_CRYPTO, HAPPY_PATH_PROCESS_SEC_CMAC_AUTH_ONLY**
+  > Nominal Encryption KMC Service and JPL Unit Test MariaDB
+
+**KMC_CRYPTO, HAPPY_PATH_APPLY_SEC_CMAC_LARGE_FRM_AUTH_ONLY**
+  > Nominal Encryption KMC Service and JPL Unit Test MariaDB
+
+**TC_APPLY_SECURITY, NO_CRYPTO_INIT** 
   > Testing to verify that CRYPTO_LIB_ERR_NO_INIT is returned when the Crypto_Init() function is not called before attempting to process any other inputs 
 
-**BAD_SPACE_CRAFT_ID**
+**TC_APPLY_SECURITY, NO_CONFIG**
+  > No Set Configuration
 
-  > Validates that proper response is given (CRYPTO_LIB_ERR_INVALID_SCID) when invalid space craft ID is passed as one of the parameters of a data input 
+**TC_APPLY_SECURITY, HAPPY_PATH_CLEAR**
+  > Nominal clear case
 
-**BAD_VIRTUAL_CHANNEL_ID**
+**TC_APPLY_SECURITY, HAPPY_PATH_ENC**
+  > Nominal encryption case
 
-  > Validates that proper response is given (CRYTPO_LIB_ERR_INVALID_VCID) when invalid virtual channel ID is passed as one of the parameters of a data input
+**TC_APPLY_SECURITY, HAPPY_PATH_AUTH_ENC**
+  > Nominal Authorized Encryption case
 
-**NULL_BUFFER**
-  > Verifies the proper OS_ERROR response when an invalid or NULL buffer is passed to the TC_APPLY_SECURITY.  This should be verified and checked by external users to be sure this already does not happen, but it tested here to be sure it is handled in this location as well.
+**TC_APPLY_SECURITY, BAD_SPACE_CRAFT_ID**
+  > Asserting bad space craft ID case
 
+**TC_APPLY_SECURITY, BAD_VIRTUAL_CHANNEL_ID**
+  > Asserting bad virtual channel ID case
+
+**TC_APPLY_SECURITY, NULL_BUFFER**
+  > Asserting handling of null buffers
 
 ***
 
@@ -88,16 +188,90 @@ The section below lists the NIST test cases as found at [https://csrc.nist.gov/p
 
 ### Validation Tests
 
-**VALIDATION_TEST, AUTH_ENCRYPTION_TEST** 
+| Item to Test | Test Description | 
+| ------------ | ---------------- |
+| Function Validity | Each function should be tested for validity.  This means less emphasis is given to the return code of the function |
+| Algorithm Validity | Each encryption algorithm will need to be tested as appropriate: <br><u>Authorization Only Encryption Test:</u><br>&nbsp;&nbsp;&nbsp;&nbsp;Verify MAC<br>&nbsp;&nbsp;&nbsp;&nbsp;Verify payload unchanged<br><u>Authorization Only Decryption Test:</u><br>&nbsp;&nbsp;&nbsp;&nbsp;Verify MAC<br><u>Encryption Only Test:</u><br>&nbsp;&nbsp;&nbsp;&nbsp;Verify payload output<br><u>Decryption Only Test:</u><br>&nbsp;&nbsp;&nbsp;&nbsp;Verify payload output<br><u>Authorized Encryption Test:</u><br>&nbsp;&nbsp;&nbsp;&nbsp;Verify MAC<br>&nbsp;&nbsp;&nbsp;&nbsp;Verify payload output<br><u>Authorized Decryption Test:</u><br>&nbsp;&nbsp;&nbsp;&nbsp;Verify MAC<br>&nbsp;&nbsp;&nbsp;&nbsp;Verify payload output |
+| FECF | Tests that utilize the optional FECF transfer frame should ensure that new FECFs are valid upon completion |
 
-  > ET_VALIDATION.AUTH_ENCRYPTION_TEST Makes use of the Python3 Cryptodome module to verify that TC_APPLY_SECURITY properly utilizes LibGCrypt to produce the same results as an external third party software.  This external Python program is internalized. 
+Validation testing has been automated within the project’s GitHub repository for the Ubuntu Operating System (OS).  Manual efforts are performed to verify testing within the CentOS and RedHat environments.  Tests are run when code is committed to the main branches of the repository, or upon merge/pull request to these branches.
 
-**AUTH_DECRYPTION_TEST**
-  > DT_VALIDATION.AUTH_DECRYPTION_TEST Reverses the AUTH_ENCRYPTION_TEST to verify that TC_PROCESSSECURITY is functioning properly and makes appropriate use of libgcrypt.  Output should be comparable to the original data that is passed into the authorization test.
+The tests should be verified as having been performed successfully within the Ubuntu, CentOS/RedHat OSes.  Manual tests need to be performed within CentOS/RedHat when the code undergoes a release or tag.
 
-  > The following validation tests make use of NIST vectors with known outputs to verify that TC_APPLYSECURITY and TC_PROCESSSECURITY generate the output that is expected via known output tests through the NIST standard, and referenced from the following page and document: [https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/CAVP-TESTING-BLOCK-CIPHER-MODES](https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/CAVP-TESTING-BLOCK-CIPHER-MODES). 
+Tests pass if all subtests within a test set complete successfully with expected return values.  The entire test scenario is considered a failure, should any subtest within any test set has failed to successfully complete.
 
+Tests are performed automatically when merges or commits are made to the main branches of the repository.  These automated tests are only for the Ubuntu OS.  Other operating system tests are performed manually when there is a tag or release of the codebase.
 
+All automated test results are maintained within the project repository.  These are stored within the actions tab.  Snapshots of the repository are archived when a release or tag is generated for the repository.
+
+Validation testing is not automatically performed within feature or bug branches of the repository.  In order for this to be accomplished, changes to the workflow must be made within the branch to include it within the CI/CD Actions.  Otherwise, these tests must be manually performed.  All developers should perform due-diligence with running tests and verifying that they successfully pass before creating a pull-request, committing to a main repository, or when merging features or bug fixes.
+
+#### Current Tests
+
+**ET_VALIDATION, AUTH_ENCRYPTION_TEST** 
+  > Makes use of the Python3 Cryptodome module to verify that TC_APPLY_SECURITY properly utilizes LibGCrypt to produce the same results as an external third party software.  This external Python program is internalized. 
+
+**DT_VALIDATION, AUTH_DECRYPTION_TEST**
+  > Reverses the AUTH_ENCRYPTION_TEST to verify that TC_PROCESSSECURITY is functioning properly and makes appropriate use of libgcrypt.  Output should be comparable to the original data that is passed into the authorization test.
+
+**NIST_ENC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_0**
+  > AES_GCM 256 Test Vector Encryption: https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip
+
+**NIST_DEC_VALIDATION, AEC_GCM_256_IV_PT_128_TEST_0**
+  > AES-GCM 256 Test Vector Decryption: https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip
+
+**NIST_ENC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_1**
+  > AES_GCM 256 Test Vector Encryption: https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip
+
+**NIST_DEC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_1**
+  > AES_GCM 256 Test Vector Decryption: https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip
+
+**NIST_ENC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_2**
+  > AES_GCM 256 Test Vector Encryption: https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip
+
+**NIST_DEC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_2**
+  > AES_GCM 256 Test Vector Decryption: https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip
+
+**NIST_ENC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_3**
+  > AES_GCM 256 Test Vector Encryption: https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip
+
+**NIST_DEC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_3**
+  > AES_GCM 256 Test Vector Decryption: https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip
+
+**NIST_ENC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_4**
+  > AES_GCM 256 Test Vector Encryption: https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip
+
+**NIST_DEC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_4**
+  > AES_GCM 256 Test Vector Decryption: https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip
+
+**NIST_ENC_MAC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_0**
+  > MAC Validation Test, bitmask of zeros
+
+**NIST_ENC_MAC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_1**
+  > MAC Validation Test, bitmask of ones
+
+**NIST_DEC_MAC_VALIDATION, AES_GCM_256_IV_96_PT_128_TEST_0**
+  > MAC Validation, bitmask of ones
+
+**NIST_DEC_MAC_VALIDATION, AES_GCM256_IV_96_PT_128_TEST_0_BAD_DATA**
+  > Failed MAC Validation, Bad Data
+
+**NIST_DEC_MAC_VALIDATION, AES_GCM256_IV_96_PT_128_TEST_0_BAD_MAC**
+  > Failed MAC Validation, Bad Mac
+
+**NIST_ENC_CMAC_VALIDATION, AES_CMAC_256_PT_128_TEST_0**
+  > Test CMAC, Bitmask of zeros
+
+**NIST_ENC_CMAC_VALIDATION, AES_CMAC_256_PT_128_TEST_1**
+  > Test CMAC, Bitmask of ones
+
+**NIST_DEC_CMAC_VALIDATION, AES_CMAC_256_PT_128_TESET_0**
+  > Test CMAC Decryption, Bitmask of zeros
+
+**NIST_DEC_CMAC_VALIDATION, AES_CMAC_256_PT_128_TESET_1**
+  > Test CMAC Decryption, Bitmask of ones
+
+The validation tests make use of NIST vectors with known outputs to verify that TC_APPLYSECURITY and TC_PROCESSSECURITY generate the output that is expected via known output tests through the NIST standard, and referenced from the following page and document: [https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/CAVP-TESTING-BLOCK-CIPHER-MODES](https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/CAVP-TESTING-BLOCK-CIPHER-MODES). 
 
 ***
 
@@ -232,6 +406,25 @@ _**Test Vector 4:**_
 
   > NIST_ENC_VALIDATION.AES_GCM_256_IV_96_PT_128_TEST_4, NIST_DEC_VALIDATION.AES_GCM_256_IV_96_PT_128_TEST_4
 
+
+***
+
+## System Testing
+
+| Item to Test | Test Description | 
+| ------------ | ---------------- | 
+| Ground to Spacecraft Communication | Ground -> CryptoLib -> TCP/UDP -> CryptoLib -> Spacecraft |
+| Spacecraft to Ground Communication | Spacecraft -> CryptoLib -> TCP/UDP -> CryptoLib -> Ground |
+
+This testing approach would utilize two instances of CryptoLib.  One side would make use of the library coupled with a ground station, and the second instance would make use of CryptoLib integrated within a spacecraft.  The overall test would verify the communication successfully from one instance to the other (and the reverse) through the CryptoLib software.  This testing would lay the groundwork for implementing the ability to swap out different SDLS implementations on spacecrafts and ground stations.
+
+The test would be performed on the Ubuntu OS within two instances.  One instance being configured for ground station usage, and the second configured for the spacecraft and integrated with representative flight software.
+
+System testing is considered to have passed, if all subtests within test sets complete successfully and return expected values from one instance to the next.  Any type of failure within any subtest or test set is considered a test failure. 
+
+This testing will need to be manually performed upon each release or tag of the repository once the system testing has been fully implemented.
+
+Test for a specific release will be stored within a test results directory that will be archived within that tag or release within the GitHub repository.  
 
 ***
 
