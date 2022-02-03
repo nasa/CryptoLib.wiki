@@ -5,7 +5,7 @@ CryptoLib is currently being developed on Ubuntu 20.04 and CentOS 8.5 64bit. Dep
 * libgcrypt
 
 Debug and testing require:
-* Python3
+* Python3 development
 * pycryptodome
 
 # Building
