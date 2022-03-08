@@ -30,6 +30,19 @@ Performs various types of encryption on the passed input frame.  This could be, 
   > | Invalid Command Control Flag          | CRYPTO_LIB_ERR_INVALID_CC_FLAG (-7)   |
   > | No Operational Security Association   | CRYPTO_LIB_ERR_NO_OPERATIONAL_SA (-8) |
   > | Null Buffer                           | CRYPTO_LIB_ERR_NULL_BUFFER (-9)       | 
+  > | UT Byte Mismatch                      | CRYPTO_LIB_ERR_NULL_BUFFER (-10)       | 
+  > | No Configuration Set                  | CRYPTO_LIB_ERR_NULL_BUFFER (-11)       | 
+  > | Invalid FECF                          | CRYPTO_LIB_ERR_NULL_BUFFER (-12)       | 
+  > | Bad Antireplay Window                 | CRYPTO_LIB_ERR_NULL_BUFFER (-13)       | 
+  > | LibGCrypt Error                       | CRYPTO_LIB_ERR_NULL_BUFFER (-14)       | 
+  > | Authentication Error                  | CRYPTO_LIB_ERR_NULL_BUFFER (-15)       | 
+  > | Null IV                               | CRYPTO_LIB_ERR_NULL_BUFFER (-16)       | 
+  > | Null ABM                              | CRYPTO_LIB_ERR_NULL_BUFFER (-17)       | 
+  > | Decrypt Error                         | CRYPTO_LIB_ERR_NULL_BUFFER (-18)       | 
+  > | ABM too short for AAD                 | CRYPTO_LIB_ERR_NULL_BUFFER (-19)       | 
+  > | MAC Retrieval Error                   | CRYPTO_LIB_ERR_NULL_BUFFER (-20)       | 
+  > | MAC Validation Error                  | CRYPTO_LIB_ERR_NULL_BUFFER (-21)       | 
+  > | Invalid Header                        | CRYPTO_LIB_ERR_NULL_BUFFER (-22)       | 
 
 
 ***
