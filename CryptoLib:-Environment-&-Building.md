@@ -8,6 +8,13 @@ Debug and testing require:
 * Python3 development
 * pycryptodome
 
+All Installation Dependencies (Ubuntu - RedHat requires similar libraries):
+* libgpg-error-dev
+* libgcrypt20-dev
+* libmariadb-dev
+* libmariadb-dev-compat
+* libcurl4-openssl-dev
+
 # Building
 Build CryptoLib by following these steps:
 > Clone the CryptoLib repo. Switch to the desired branch. Currently, integration efforts are occurring in the _collab_main_ branch.
@@ -37,3 +44,7 @@ This will produce local coverage reports in /build/coverage, with the HTML resul
 > * make scrub  -- Cleans Code Coverage
 
 The two flags (DEBUG and ENCTEST) can be used simultaneously, or separately. 
+
+*Additional Build Flags:*
+> * DLIBGCRYPT -- Default setting to use LibGCrypt
+> * DKMCCRYPTO -- Setting to make use of KMCCrypto
