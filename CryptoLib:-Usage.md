@@ -62,7 +62,7 @@ Loads the ingest frame into the global tc_frame while performing various types o
   > **_tc_sdls_processed_frame_**:  Pointer to the TC_t structure that holds the header, sec_header, pdu, pdu_len, and sec_trailer.  Many of these structure types themselves that are used to break apart and give various specific information about the processed frame.
 
 **Function Return Values:**
-  > WIP:  OS_SUCCESS (1), OS_ERROR (-1).  This function is currently being refactored to have more specific error codes as was done in Crypto_TC_ApplySecurity.
+  > The return values for TC_ProcessSecurity are the same as those mentioned above for the Apply Security funciton.
 
 
 ***
