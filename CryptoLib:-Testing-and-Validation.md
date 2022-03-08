@@ -2,9 +2,10 @@
 
 | Version # | Author | Revision Date | Peer Reviewer | Revision Reason |
 | --------- | ------ | ------------- | ------------- | --------------- |
-| Test Plan and Procedures 11/19/2021 | R. Brown, D. Cody Cutright, S. Zemerick | 11/19/2021 | Justin Morris, John Lucas | Initial |
-| 1.0 | R. Brown, D. Cody Cutright, S. Zemerick | 12/02/2021 | Justin Morris, John Lucas | Scheduled Release |
-| 1.0.2 | R. Brown, D. Cody Cutright, S. Zemerick | 01/31/2022 | Justin Morris, John Lucas | Scheduled Release |
+| Test Plan and Procedures 11/19/2021 | R. Brown, D. Cutright, S. Zemerick | 11/19/2021 | Justin Morris, John Lucas | Initial |
+| 1.0   | R. Brown, D. Cutright, S. Zemerick | 12/02/2021 | Justin Morris, John Lucas | Scheduled Release |
+| 1.0.2 | R. Brown, D. Cutright, S. Zemerick | 01/31/2022 | Justin Morris, John Lucas | Scheduled Release |
+| 1.1.0 | R. Brown, D. Cutright, S. Zemerick | 03/11/2022 | Justin Morris, John Lucas | Scheduled Release |
 
 ***
 
@@ -120,6 +121,9 @@ Testing is not performed in an automated fashion within feature or bug branches 
 **CRYPTO_MC, DUMP**
   > Crypto MC, Dump Test
 
+**CRYPTO_MC, ERASE**
+  > Crypto MC, Erase Test
+
 **CRYPTO_MC, SELFTEST**
   > Crypto MC SelfTest Test
 
@@ -132,8 +136,8 @@ Testing is not performed in an automated fashion within feature or bug branches 
 **CRYPTO_MC, TMLENGTH**
   > Crypto MC Get TM Length Test
 
-**KMC_CRYPTO, HAPPY_PATH_APPLY_SEC_ENC_AND_AUTH**
-  > Nominal Encryption with KMC Crypto Service and JPL Unit Test MariaDB
+~~**KMC_CRYPTO, HAPPY_PATH_APPLY_SEC_ENC_AND_AUTH**~~
+  > ~~Nominal Encryption with KMC Crypto Service and JPL Unit Test MariaDB~~
 
 **KMC_CRYPTO, HAPPY_PATH_APPLY_SEC_AUTH_ONLY**
   > Nominal Encryption with KMC Crypto Service and JPL Unit Test MariaDB
