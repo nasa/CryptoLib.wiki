@@ -67,8 +67,3 @@ Loads the ingest frame into the global tc_frame while performing various types o
 
 ***
 
-
-# Properties Functionality 
-> crypto_props.h/.c
-> Usage & Function Info Here
-> Usage & Function Info Here
