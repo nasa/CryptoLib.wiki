@@ -18,7 +18,7 @@ All Installation Dependencies (Ubuntu - RedHat requires similar libraries):
 # Building
 Build CryptoLib by following these steps:
 > Clone the CryptoLib repo. Switch to the desired branch. Currently, integration efforts are occurring in the _main_ branch.
-> * cd Crypto
+> * cd Cryptolib
 > * mkdir build
 > * cmake ../
 > * make
