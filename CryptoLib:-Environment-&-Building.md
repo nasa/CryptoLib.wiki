@@ -30,7 +30,7 @@ Should a debug environment, or the building of encryption tests be necessary.  B
 *MYSQL Environment:*
 > * cmake -DMYSQL=1 ../
 
-This can also be combined with ENCTEST=1 and -DDEBUG=1
+This can also be combined with -DENCTEST=1 and -DDEBUG=1
 
 *Code Coverage:*
 > * cmake -DMYSQL=1 -DENCTEST=1 -DDEBUG=1 ../
