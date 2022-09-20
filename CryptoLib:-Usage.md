@@ -18,31 +18,7 @@ Performs various types of encryption on the passed input frame.  This could be, 
   > **_p_enc_frame_len_**: pointer to uint16 that will store the length of the pointed to pp_in_frame.
 
 **Function Return: Error / Success codes of function:**
-  > | Success / Error Code Description      | Constant                              |
-  > | ------------------------------------- | ------------------------------------- |
-  > | Success / No Error                    | CRYPTO_LIB_SUCCESS (0)                |
-  > | General Error	                    | CRYPTO_LIB_ERROR (-1)                 |
-  > | No Initialization                     | CRYPTO_LIB_ERR_NO_INIT (-2)           |
-  > | Invalid Transfer Frame Version Number | CRYPTO_LIB_ERR_INVALID_TFVN (-3)      |
-  > | Invalid Spacecraft ID                 | CRYPTO_LIB_ERR_INVALID_SCID (-4)      |
-  > | Invalid Virtual Channel ID            | CRYPTO_LIB_ERR_INVALID_VCID (-5)      |
-  > | Invalid Map ID                        | CRYPTO_LIB_ERR_INVALID_MAPID (-6)     |
-  > | Invalid Command Control Flag          | CRYPTO_LIB_ERR_INVALID_CC_FLAG (-7)   |
-  > | No Operational Security Association   | CRYPTO_LIB_ERR_NO_OPERATIONAL_SA (-8) |
-  > | Null Buffer                           | CRYPTO_LIB_ERR_NULL_BUFFER (-9)       | 
-  > | UT Byte Mismatch                      | CRYPTO_LIB_ERR_NULL_BUFFER (-10)       | 
-  > | No Configuration Set                  | CRYPTO_LIB_ERR_NULL_BUFFER (-11)       | 
-  > | Invalid FECF                          | CRYPTO_LIB_ERR_NULL_BUFFER (-12)       | 
-  > | Bad Antireplay Window                 | CRYPTO_LIB_ERR_NULL_BUFFER (-13)       | 
-  > | LibGCrypt Error                       | CRYPTO_LIB_ERR_NULL_BUFFER (-14)       | 
-  > | Authentication Error                  | CRYPTO_LIB_ERR_NULL_BUFFER (-15)       | 
-  > | Null IV                               | CRYPTO_LIB_ERR_NULL_BUFFER (-16)       | 
-  > | Null ABM                              | CRYPTO_LIB_ERR_NULL_BUFFER (-17)       | 
-  > | Decrypt Error                         | CRYPTO_LIB_ERR_NULL_BUFFER (-18)       | 
-  > | ABM too short for AAD                 | CRYPTO_LIB_ERR_NULL_BUFFER (-19)       | 
-  > | MAC Retrieval Error                   | CRYPTO_LIB_ERR_NULL_BUFFER (-20)       | 
-  > | MAC Validation Error                  | CRYPTO_LIB_ERR_NULL_BUFFER (-21)       | 
-  > | Invalid Header                        | CRYPTO_LIB_ERR_NULL_BUFFER (-22)       | 
+  All Error Codes and Status Codes can be found within the include/crypto_error.h header file.
 
 
 ***
