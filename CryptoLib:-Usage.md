@@ -17,8 +17,9 @@ Performs various types of encryption on the passed input frame.  This could be, 
 
   > **_p_enc_frame_len_**: pointer to uint16 that will store the length of the pointed to pp_in_frame.
 
-**Function Return: Error / Success codes of function:**
-  All Error Codes and Status Codes can be found within the include/crypto_error.h header file.
+**Function Return: Error / Success codes of functions:**
+
+All Error Codes and Status Codes can be found within the include/crypto_error.h header file.
 
 
 ***
