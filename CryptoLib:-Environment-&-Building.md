@@ -1,19 +1,21 @@
 # Environment
 
 CryptoLib is currently being developed on Ubuntu 20.04 and CentOS 8.5 64bit. Dependencies include the essential development tools, such as:
-* cmake
-* libgcrypt
+| Ubuntu | RedHat |
+| ------ | ------ | 
+| cmake  | cmake |
+| libgcrypt20-devel | libgcrypt-devel |
+| python3 | python38-devel | 
+| pycryptodome | pycryptodome |
+| libgpg-error-dev | libgpg-error-devel |
+| libmariadb-dev | mariadb-devel |
+| libmariadb-dev-compat | -- |
+| libcurl4-openssl-dev | libcurl-devel | 
+
 
 Debug and testing require:
 * Python3 development
 * pycryptodome
-
-All Installation Dependencies (Ubuntu - RedHat requires similar libraries):
-* libgpg-error-dev
-* libgcrypt20-dev
-* libmariadb-dev
-* libmariadb-dev-compat
-* libcurl4-openssl-dev
 
 # Building
 Build CryptoLib by following these steps:
@@ -45,6 +47,12 @@ This will produce local coverage reports in /build/coverage, with the HTML resul
 
 The two flags (DEBUG and ENCTEST) can be used simultaneously, or separately. 
 
-*Additional Build Flags:*
+*All Build Flags:*
+> * DDEBUG -- Enables Debug output
+> * DMYSQL  -- Enables use of mysql DB
 > * DLIBGCRYPT -- Default setting to use LibGCrypt
 > * DKMCCRYPTO -- Setting to make use of KMCCrypto
+> * DENCTEST -- Used to perform Python testing
+> * DCODECOV -- Used for code coverage results
+> * DSYSTEM_INSTALL -- System Components
+
