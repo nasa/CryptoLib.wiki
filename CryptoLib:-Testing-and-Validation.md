@@ -72,6 +72,8 @@ All Unit Testing, Performance Testing, and Validation testing files are stored i
 
 The results of tests are stored within the pipeline and noted on the front page of the repository when new functionality is added to the main or dev branches.
 
+***
+
 ## Encryption / Decryption / Validation Functionality
 Standard AES-256 test vectors are being generated with predefined shared keys and known inputs to ensure that the functions Crypto_TC_ApplySecurity() and Crypto_TC_ProcessSecurity() correctly utilize the libgcrypt library.  Known and existing plaintext/ciphertext test vectors will be utilized as inputs and outputs, and a comparison will be performed to verify that the Crypto_TC_ApplySecurity() function is encrypting as expectedn and that Crypto_TC_ProcessSecurity is decryping as expected.  Please note that these tests are not designed to test the libgcrypt library, but instead, test ITC’s usage and configuration of the library.  
 
