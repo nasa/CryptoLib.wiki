@@ -64,7 +64,7 @@ Testing is not performed in an automated fashion within feature or bug branches 
 
 ***
 
-#### Current Tests
+### Current Tests
 
 All Unit Testing, Performance Testing, and Validation testing files are stored in the following location:
 
