@@ -11,6 +11,8 @@ CryptoLib is currently being developed on Ubuntu 20.04 and CentOS 8.5 64bit. Dep
 | libmariadb-dev | mariadb-devel |
 | libmariadb-dev-compat | -- |
 | libcurl4-openssl-dev | libcurl-devel | 
+| gcov | gcov-tool (devtoolset) |
+| lcov | lcov (not available to rhel repos) | 
 
 
 Debug and testing require:
