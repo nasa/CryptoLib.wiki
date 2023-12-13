@@ -6,7 +6,8 @@
 | 1.0   | R. Brown, D. Cutright, S. Zemerick | 12/02/2021 | Justin Morris, John Lucas | Scheduled Release |
 | 1.0.2 | R. Brown, D. Cutright, S. Zemerick | 01/31/2022 | Justin Morris, John Lucas | Scheduled Release |
 | 1.1.0 | R. Brown, D. Cutright, S. Zemerick | 03/11/2022 | Justin Morris, John Lucas | Scheduled Release |
-| 1.3.0 | R. Brown, J. Lucas, S.Zemerick | 09/20/2022 | Justin Morris | Wiki Updates |
+| 1.1.1 | R. Brown, J. Lucas, S.Zemerick | 09/20/2022 | Justin Morris | Wiki Updates |
+| 1.3.0 | R. Brown, D. Cutright | 12/13/2023 | J. Lucas | Scheduled Release | 
 
 ***
 
@@ -51,10 +52,10 @@ Each of the unit tests are named in such a manner that what is being tested is m
 
 ### Compatibility Testing
 
-The codebase must be capable of building within the Ubuntu v 20.04, and CentOS/RedHat v 8.5 Operating Systems.
+The codebase must be capable of building within the Ubuntu, and RedHat Operating Systems.
 
-The testing of CryptoLib within the Ubuntu operating system has all been automated through the use of GitHub’s Continuous Integration and Continuous Deployment (CI/CI) capabilities.  When code is pushed to main branches, or pull requests are created, several containers are created that test various builds with differing flags used to enable different features within the software – some of which include debug builds, MySQL capabilities, and the ability to swap between LibGCrypt and KMC capabilities.  Each of these automated containers verify the different types of builds and combination of builds, and in addition to this, verify that unit tests and validation tests properly execute and pass.  In addition to this, code coverage is also automatically performed to guarantee that all functionality has been properly tested within the codebase.
-CentOS, however, cannot be automated in this manner, so these tests will need to be run manually by a developer.  There is a possibility of adding a container that is CentOS based to the automated build capabilities, but this has not yet been feasible, and the manual effort of testing the CentOS/RedHat environments has been minimal and sufficed to date.
+The testing of CryptoLib within the Ubuntu operating system has all been automated through the use of GitHub’s Continuous Integration and Continuous Deployment (CI/CD) capabilities.  When code is pushed to main branches, or pull requests are created, several containers are created that test various builds with differing flags used to enable different features within the software – some of which include debug builds, MySQL capabilities, and the ability to swap between LibGCrypt and KMC capabilities.  Each of these automated containers verify the different types of builds and combination of builds, and in addition to this, verify that unit tests and validation tests properly execute and pass.  Code coverage is also automatically performed to guarantee that all functionality has been properly tested within the codebase.
+Redhat based tests will need to be run manually by a developer.  A KMC-centric container is in development which will allow for automated RHEL testing, however this is currently a manual process.
 
 Pass or fail criteria is based on the ability of the codebase to be built within the respective operating systems (cmake / make), as well as the ability to run unit and validation tests (make test).  The inability to do so will result in a failure of these scenarios.
 
@@ -68,7 +69,7 @@ Testing is not performed in an automated fashion within feature or bug branches 
 
 All Unit Testing, Performance Testing, and Validation testing files are stored in the following location:
 
-/util/src_util/  ut_*, pt_*, vt_*
+/util/src_util/  ut_*, pt_*, et_dt_*
 
 The results of tests are stored within the pipeline and noted on the front page of the repository when new functionality is added to the main or dev branches.
 
@@ -83,9 +84,9 @@ The NIST test cases are found at [https://csrc.nist.gov/projects/cryptographic-a
 
 ### Validation Tests
 
-Validation testing has been automated within the project’s GitHub repository for the Ubuntu Operating System (OS).  Manual efforts are performed to verify testing within the CentOS and RedHat environments.  Tests are run when code is committed to the main branches of the repository, or upon merge/pull request to these branches.
+Validation testing has been automated within the project’s GitHub repository for the Ubuntu Operating System (OS).  Manual efforts are performed to verify testing within the RHEL environments.  Tests are run when code is committed to the main branches of the repository, or upon merge/pull request to these branches.
 
-The tests should be verified as having been performed successfully within the Ubuntu, CentOS/RedHat OSes.  Manual tests need to be performed within CentOS/RedHat when the code undergoes a release or tag.
+The tests should be verified as having been performed successfully within the Ubuntu, RHEL OSes.  Manual tests need to be performed within RHEL when the code undergoes a release or tag.
 
 Tests pass if all subtests within a test set complete successfully with expected return values.  The entire test scenario is considered a failure, should any subtest within any test set has failed to successfully complete.
 
