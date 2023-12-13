@@ -1,42 +1,28 @@
 # Environment
 
-CryptoLib is currently being developed on Ubuntu 20.04 and CentOS 8.5 64bit. Dependencies include the essential development tools, such as:
-| Ubuntu | RedHat |
-| ------ | ------ | 
-| cmake  | cmake |
-| libgcrypt20-devel | libgcrypt-devel |
-| python3 | python38-devel | 
-| pycryptodome | pycryptodome |
-| libgpg-error-dev | libgpg-error-devel |
-| libmariadb-dev | mariadb-devel |
-| libmariadb-dev-compat | -- |
-| libcurl4-openssl-dev | libcurl-devel | 
-| gcov | gcov-tool (devtoolset) |
-| lcov | lcov (not available to rhel repos) | 
+Environment and dependency details may be found within the CryptoLib Dockerfile.  Please refer to the buildDeps variable within `./support/Dockerfile` for specific dependency libraries.
 
+Users may still build locally if all dependencies are met, but containerization is an option.
 
-Debug and testing require:
-* Python3 development
-* pycryptodome
+Testing requires:
+* pycryptodome - There are certain unit tests which require this library
 
 # Building
-Build CryptoLib by following these steps:
+There are numerous configurations when building CryptoLib.  References to necessary build flags can be found within `./support/scripts/`.  For example to build the current internal build:
+
 > Clone the CryptoLib repo. Switch to the desired branch. Currently, integration efforts are occurring in the _main_ branch.
 > * cd Cryptolib
-> * mkdir build
-> * cmake ../
+> * cmake -DCODECOV=1 -DDEBUG=1 -DTEST=1 -DTEST_ENC=1 .
 > * make
 > * make test
 
-Should a debug environment, or the building of encryption tests be necessary.  Be sure to have installed Python3 and the required libraries above.  The cmake command above can be modified as follows:
-> * cmake -DDEBUG=1 -DENCTEST=1 ../
+This will build the internal debug environment, with code coverage, testing, and encryption testing.
 
-*MYSQL Environment:*
-> * cmake -DMYSQL=1 ../
-
-This can also be combined with -DENCTEST=1 and -DDEBUG=1
+*Other Build Configurations:*
+> * KMC, Minimal, WolfSSL, and other configurations have convenience scripts which can be referenced within the `./support/scripts/` directory.
 
 *Code Coverage:*
+With the DCODECOV Flag set, users may produce code coverage results similarly to the code below:
 > * cmake -DMYSQL=1 -DENCTEST=1 -DDEBUG=1 -DCODECOV=1 ../
 > * make
 > * make gcov
@@ -47,14 +33,25 @@ This will produce local coverage reports in /build/coverage, with the HTML resul
 > * make clean  -- Cleans Build
 > * make scrub  -- Cleans Code Coverage
 
-The two flags (DEBUG and ENCTEST) can be used simultaneously, or separately. 
+The two flags (DEBUG and TEST_ENC) can be used simultaneously, or separately. 
 
 *All Build Flags:*
 > * DDEBUG -- Enables Debug output
 > * DMYSQL  -- Enables use of mysql DB
-> * DLIBGCRYPT -- Default setting to use LibGCrypt
-> * DKMCCRYPTO -- Setting to make use of KMCCrypto
-> * DENCTEST -- Used to perform Python testing
+> * DCRYPTO_LIBGCRYPT -- Enables LibGCrypt Library
+> * DCRYPTO_KMC -- Enables KMC Cryptography Module
+> * DCRYPTO_WOLFSSL -- Enables WolfSSL Cryptography Module 
+> * DKEY_CUSTOM -- Enables Custom Key Modules
+> * DKEY_INTERNAL -- Enables Internal Key module
+> * DKEY_KMC -- Enables the KMC Key Module
+> * DSA_CUSTOM -- Enables Custom Security Association
+> * DMC_CUSTOM -- Enables Custom Monitoring and Control
+> * DMC_INTERNAL -- Enables Internal Monitoring and Control
+> * DSA_INTERNAL -- Enables Internal Security Association
+> * DSA_MARIADB -- Enables MariaDB Security Association
+> * DSUPPORT -- Enables Standalone Support
+> * DSYSTEM_INSTALL -- Copies generated library files to `/usr/local`
+> * DTEST -- Enables Unit Testing
+> * DTEST_ENC -- Enables Encryption Testing (Requires pycryptodome)
 > * DCODECOV -- Used for code coverage results
-> * DSYSTEM_INSTALL -- System Components
 
