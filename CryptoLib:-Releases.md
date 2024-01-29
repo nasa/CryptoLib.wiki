@@ -1,3 +1,5 @@
+* [v1.3.0](https://github.com/nasa/CryptoLib/releases/tag/v1.3.0)
+
 * [v1.2.3](https://github.com/nasa/CryptoLib/releases/tag/v1.2.3)
 
 * [v1.2.2](https://github.com/nasa/CryptoLib/releases/tag/v1.2.2)
