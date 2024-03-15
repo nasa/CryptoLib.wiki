@@ -1,11 +1,38 @@
 # Environment
 
-Environment and dependency details may be found within the CryptoLib Dockerfile.  Please refer to the buildDeps variable within `./support/Dockerfile` for specific dependency libraries.
+Environment and dependency details may be found within `./support/Dockerfile`. If running via docker, dependencies will be installed automatically.
 
-Users may still build locally if all dependencies are met, but containerization is an option.
+If the user decides to build locally, ensure all dependencies below are met.
 
-Testing requires:
-* pycryptodome - There are certain unit tests which require this library
+<br />
+<br />
+
+> Note: Theses dependencies are for the default internal build, other builds may vary.
+
+__Running requires:__
+| __Apt:__        |                       |
+|-----------------|-----------------------|
+| autoconf        | automake              |
+| ca-certificates | cmake                 |
+| curl            | g++-multilib          |
+| gcc-multilib    | gettext               |
+| git             | gdb                   |
+| lcov            | libcurl4-openssl-dev  | 
+| libmariadb-dev  | libmariadb-dev-compat |
+| libgcrypt20-dev | libtool               |
+| make            | python3-dev           |
+| python3-pip     | unzip                 |
+
+<br />
+<br />
+
+__Testing requires:__
+| __Pip3:__    |
+|--------------|
+| pycryptodome | 
+
+<br />
+<br />
 
 # Building
 There are numerous configurations when building CryptoLib.  References to necessary build flags can be found within `./support/scripts/`.  For example to build the current internal build:
