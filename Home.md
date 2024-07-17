@@ -1,3 +1,5 @@
+![CryptoLib logo Final All orange](https://github.com/user-attachments/assets/acb15175-9ba5-44a5-ae86-c9615400fcb7)
+
 Welcome to the CryptoLib User's Manual and Developer's Guide. This documentation is designed to provide information on how to build, test, and utilize the CryptoLib library. The Manual is divided into the following sections:
 
 # What is CryptoLib?
