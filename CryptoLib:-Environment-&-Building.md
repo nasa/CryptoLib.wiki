@@ -19,9 +19,15 @@ __Running requires:__
 | git             | gdb                   |
 | lcov            | libcurl4-openssl-dev  | 
 | libmariadb-dev  | libmariadb-dev-compat |
-| libgcrypt20-dev | libtool               |
+| libtool         | unzip                 |
 | make            | python3-dev           |
-| python3-pip     | unzip                 |
+| python3-pip     |                       |
+
+<br />
+
+| __Web:__           |                       |
+|--------------------|-----------------------|
+| libgpg-error 1.50  | libgcrypt 1.11.0      |
 
 <br />
 <br />
@@ -81,4 +87,5 @@ The two flags (DEBUG and TEST_ENC) can be used simultaneously, or separately.
 > * DTEST -- Enables Unit Testing
 > * DTEST_ENC -- Enables Encryption Testing (Requires pycryptodome)
 > * DCODECOV -- Used for code coverage results
+> * DMC_LOG_CUSTOM_PATH -- Allows custom path for MC Log file
 
