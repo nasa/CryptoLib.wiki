@@ -89,3 +89,33 @@ The two flags (DEBUG and TEST_ENC) can be used simultaneously, or separately.
 > * DCODECOV -- Used for code coverage results
 > * DMC_LOG_CUSTOM_PATH -- Allows custom path for MC Log file
 
+> * CODECOV -- "Code Coverage" -- Default OFF
+> * CRYPTO_LIBGCRYPT -- "Cryptography Module - Libgcrypt" -- Default ON
+> * CRYPTO_KMC -- "Cryptography Module - KMC" -- Default OFF
+> * CRYPTO_WOLFSSL -- "Cryptography Module - WolfSSL" -- Default OFF
+> * CRYPTO_CUSTOM -- "Cryptography Module - CUSTOM" -- Default OFF
+> * CRYPTO_CUSTOM_PATH -- "Cryptography Module - CUSTOM PATH" -- Default OFF
+> * DEBUG -- "Debug" -- Default OFF
+> * KEY_CUSTOM -- "Key Module - Custom"-- Default  OFF
+> * KEY_CUSTOM_PATH -- "Custom Key Path" -- Default OFF
+> * KEY_INTERNAL -- "Key Module - Internal" -- Default ON
+> * KEY_KMC -- "Key Module - KMC"-- Default  OFF
+> * MC_CUSTOM -- "Monitoring and Control - Custom" -- Default OFF
+> * MC_CUSTOM_PATH -- "Custom Monitoring and Control path" -- Default OFF
+> * MC_DISABLED -- "Monitoring and Control - Disabled" -- Default OFF
+> * MC_INTERNAL -- "Monitoring and Control - Internal" -- Default ON
+> * SA_CUSTOM -- "Security Association - Custom" -- Default OFF
+> * SA_CUSTOM_PATH -- "Custom Security Association Path" -- Default OFF
+> * SA_INTERNAL -- "Security Association - Internal" -- Default ON
+> * SA_MARIADB -- "Security Association - MariaDB" -- Default OFF
+> * SUPPORT -- "Support" -- Default OFF
+> * SYSTEM_INSTALL -- "SystemInstall" -- Default OFF
+> * TEST -- "Test" -- Default OFF
+> * TEST_ENC -- "Tests - Encryption"-- Default  OFF
+> * SA_FILE -- "Save Security Association to File" -- Default OFF
+> * KEY_VALIDATION -- "Validate existence of key duplication"-- Default OFF
+
+> * KMC_MDB_RH "KMC-MDB-RedHat-Integration-Testing" -- Default OFF 
+> * KMC_MDB_DB "KMC-MDB-Debian-Integration-Testing" -- Default OFF 
+> * KMC_CFFI_EXCLUDE "KMC-Exclude-Problematic-CFFI-Code" -- Default OFF
+
