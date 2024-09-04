@@ -69,26 +69,6 @@ This will produce local coverage reports in /build/coverage, with the HTML resul
 The two flags (DEBUG and TEST_ENC) can be used simultaneously, or separately. 
 
 *All Build Flags:*
-> * DDEBUG -- Enables Debug output
-> * DMYSQL  -- Enables use of mysql DB
-> * DCRYPTO_LIBGCRYPT -- Enables LibGCrypt Library
-> * DCRYPTO_KMC -- Enables KMC Cryptography Module
-> * DCRYPTO_WOLFSSL -- Enables WolfSSL Cryptography Module 
-> * DKEY_CUSTOM -- Enables Custom Key Modules
-> * DKEY_INTERNAL -- Enables Internal Key module
-> * DKEY_KMC -- Enables the KMC Key Module
-> * DSA_CUSTOM -- Enables Custom Security Association
-> * DMC_CUSTOM -- Enables Custom Monitoring and Control
-> * DMC_INTERNAL -- Enables Internal Monitoring and Control
-> * DSA_INTERNAL -- Enables Internal Security Association
-> * DSA_MARIADB -- Enables MariaDB Security Association
-> * DSUPPORT -- Enables Standalone Support
-> * DSYSTEM_INSTALL -- Copies generated library files to `/usr/local`
-> * DTEST -- Enables Unit Testing
-> * DTEST_ENC -- Enables Encryption Testing (Requires pycryptodome)
-> * DCODECOV -- Used for code coverage results
-> * DMC_LOG_CUSTOM_PATH -- Allows custom path for MC Log file
-
 > * CODECOV -- "Code Coverage" -- Default OFF
 > * CRYPTO_LIBGCRYPT -- "Cryptography Module - Libgcrypt" -- Default ON
 > * CRYPTO_KMC -- "Cryptography Module - KMC" -- Default OFF
