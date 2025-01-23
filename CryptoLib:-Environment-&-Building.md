@@ -32,22 +32,13 @@ __Running requires:__
 <br />
 <br />
 
-__Testing requires:__
-| __Pip3:__    |
-|--------------|
-| pycryptodome | 
-
-<br />
-<br />
 
 # Building
 There are numerous configurations when building CryptoLib.  References to necessary build flags can be found within `./support/scripts/`.  For example to build the current internal build:
 
 > Clone the CryptoLib repo. Switch to the desired branch. Currently, integration efforts are occurring in the _main_ branch.
 > * cd Cryptolib
-> * cmake -DCODECOV=1 -DDEBUG=1 -DTEST=1 -DTEST_ENC=1 .
-> * make
-> * make test
+> * ./support/scripts/build_internal.sh
 
 This will build the internal debug environment, with code coverage, testing, and encryption testing.
 
@@ -99,3 +90,4 @@ The two flags (DEBUG and TEST_ENC) can be used simultaneously, or separately.
 > * KMC_MDB_DB "KMC-MDB-Debian-Integration-Testing" -- Default OFF 
 > * KMC_CFFI_EXCLUDE "KMC-Exclude-Problematic-CFFI-Code" -- Default OFF
 
+> * CRYPTO_EPROC -- "Enables the building and use of Extended Procedures" -- Default OFF
